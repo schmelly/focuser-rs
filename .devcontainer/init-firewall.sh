@@ -71,9 +71,22 @@ for domain in \
     "statsig.com" \
     "marketplace.visualstudio.com" \
     "vscode.blob.core.windows.net" \
-    "update.code.visualstudio.com"; do
+    "update.code.visualstudio.com" \
+    "static.rust-lang.org" \
+    "sh.rustup.rs" \
+    "codeload.github.com" \
+    "objects.githubusercontent.com" \
+    "release-assets.githubusercontent.com" \
+    "docs.esp-rs.org" \
+    "crates.io" \
+    "index.crates.io" \
+    "static.crates.io" \
+    "docs.rs" \
+    "dl.espressif.com" \
+    "ascom-standards.org"; do
     echo "Resolving $domain..."
-    ips=$(dig +noall +answer A "$domain" | awk '$4 == "A" {print $5}')
+    # CDN-fronted hosts rotate their A records: resolve several times and add all
+    ips=$(for _ in 1 2 3 4 5; do dig +noall +answer A "$domain" | awk '$4 == "A" {print $5}'; done | sort -u)
     if [ -z "$ips" ]; then
         echo "ERROR: Failed to resolve $domain"
         exit 1
@@ -85,7 +98,7 @@ for domain in \
             exit 1
         fi
         echo "Adding $ip for $domain"
-        ipset add allowed-domains "$ip"
+        ipset add -exist allowed-domains "$ip"
     done < <(echo "$ips")
 done
 
