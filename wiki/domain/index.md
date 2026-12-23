@@ -2,8 +2,9 @@
 
 ## Protocol and interface
 
-* [ASCOM Alpaca protocol (as known)](ascom-alpaca-protocol.md) - Discovery, management API, URL scheme, parameter conventions, transaction IDs, error shape and HTTP usage of ASCOM Alpaca, as reported by research; the official specification has not yet been checked.
-* [ASCOM IFocuserV4 interface (as known)](ifocuser-v4.md) - Focuser and common device members of the ASCOM focuser interface and their semantics as reported by research, plus the newer Connect/Disconnect/DeviceState members; unverified against the official spec.
+* [ASCOM Alpaca protocol](ascom-alpaca-protocol.md) - Discovery, management API, URL scheme, parameter conventions, transaction IDs, error numbers and HTTP usage of ASCOM Alpaca, checked against the official sources, plus the protocol checks ConformU runs.
+* [ASCOM IFocuserV4 interface](ifocuser-v4.md) - Focuser and common device members of the ASCOM IFocuserV4 interface with their semantics, disconnected behaviour and ConformU checks, taken from the official sources.
+* [INDI indi_alpaca_focuser client](indi-alpaca-focuser.md) - How INDI's indi_alpaca_focuser driver connects to, polls and commands an Alpaca focuser, how strictly it parses responses, and which client bugs a server has to live with.
 
 ## Optics and mechanics
 

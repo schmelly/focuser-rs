@@ -1,5 +1,12 @@
 # Log
 
+## 2026-12-23
+
+* **Decision**: Alpaca conformance (`wiki-sources/sessions/2026-12-23-alpaca-conformance.md`). Moves stop at the soft limits `0` and `MaxStep` without an error, and `max_increment` is removed. `Halt` answers once the motor has stopped. PUT parameter names must be cased exactly. v1 serves a static setup page. The device number is fixed at 0. Updated REQ-ALP-001/003/006/007/009, REQ-FOC-001/002/005, REQ-CFG-003 and the Alpaca and Focuser contexts; added REQ-FOC-009 and REQ-ALP-010. The five open questions behind these decisions are resolved and removed.
+* **Ingest**: Research report on the official ASCOM sources and ConformU (`wiki-sources/research/ascom-alpaca-spec.md`). Rewrote `domain/ascom-alpaca-protocol.md` and `domain/ifocuser-v4.md`; corrected among others InvalidOperation (0x40B, not 0x402), the out-of-range `Move` and PUT parameter casing. Added the open questions `move-limits.md`, `halt-and-ismoving.md`, `put-parameter-casing.md` and `setup-page-stub.md`, with conflict notes at REQ-ALP-006, REQ-ALP-007, REQ-ALP-009 and REQ-FOC-002. Reduced `verify-alpaca-ifocuserv4-spec.md` to the points the spec leaves open.
+* **Ingest**: Research report on INDI's `indi_alpaca_focuser` (`wiki-sources/research/indi-alpaca-focuser.md`). Added `domain/indi-alpaca-focuser.md` and the open question `configurable-device-number.md`. Reduced `indi-alpaca-focuser-requirements.md` to what needs hardware. Updated REQ-ALP-003, the Alpaca context, the discovery open question and the work plan.
+* **Update**: P0 Setup is finished: the setup is committed, the toolchain checks in the rebuilt devcontainer pass and the OKF validator is clean. The work plan moved to P1 Knowledge ingestion, starting with the official ASCOM Alpaca/IFocuserV4 specification and `indi_alpaca_focuser`.
+
 ## 2026-12-22
 
 * **Decision**: Undervoltage recovers automatically instead of latching a fault (`wiki-sources/sessions/2026-12-22-undervoltage-recovery.md`). REQ-PWR-002 gives proposed recovery details. The Focuser and Board & Power contexts, REQ-MOT-004 and REQ-DEV-004 were updated; the firmware no longer has latched faults.

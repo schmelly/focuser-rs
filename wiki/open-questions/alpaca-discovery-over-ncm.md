@@ -7,9 +7,12 @@ sources:
   - id: usb-report
     resource: ../../wiki-sources/research/usb-ncm.md
     title: USB CDC-NCM on ESP32-S3 fact-finding report (2026-12-13)
+  - id: indi-report
+    resource: ../../wiki-sources/research/indi-alpaca-focuser.md
+    title: Research report on the INDI indi_alpaca_focuser client (2026-12-23)
 generated:
   by: "human:david"
-  at: "2026-12-13T12:42:11Z"
+  at: "2026-12-23T18:26:45Z"
 status: draft
 ---
 
@@ -23,10 +26,11 @@ Discovery is how Alpaca clients find the device. The report notes embassy-net's 
 
 # How to resolve
 
-Test on hardware with N.I.N.A. on Windows 11 and `indi_alpaca_focuser` on Linux (and a packet capture).
+Test on hardware with N.I.N.A. on Windows 11 and with an Alpaca discovery client on Linux (and a packet capture). `indi_alpaca_focuser` cannot serve as that client, because it does not use discovery.[^indi-report]
 
 # Blocks
 
 [ASCOM Alpaca protocol](../domain/ascom-alpaca-protocol.md), [ESP32-S3 USB](../domain/hardware/esp32-s3-usb.md).
 
 [^usb-report]: USB report, section 5 and Verdict.
+[^indi-report]: Research report on the INDI indi_alpaca_focuser client (2026-12-23)

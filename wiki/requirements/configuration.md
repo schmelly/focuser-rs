@@ -4,11 +4,14 @@ title: Configuration and profile requirements
 description: How the device shall be configured through a TOML file in flash, with per-telescope profiles and device-wide settings.
 tags: [configuration, toml, profiles, persistence]
 status: draft
-generated: { by: "human:david", at: "2026-12-13T12:39:52Z" }
+generated: { by: "human:david", at: "2026-12-23T18:42:54Z" }
 sources:
   - id: session-2026-12-13
     resource: ../../wiki-sources/sessions/2026-12-13-setup-elicitation.md
     title: Setup elicitation session, 2026-12-13
+  - id: conformance-session
+    resource: ../../wiki-sources/sessions/2026-12-23-alpaca-conformance.md
+    title: Alpaca conformance decisions, 2026-12-23
 ---
 
 These requirements belong to the [Configuration & Persistence bounded context](../design/configuration-and-persistence.md). The decisions behind them are [ADR-0005](../design/decisions/0005-storage-layout.md) and [ADR-0007](../design/decisions/0007-profiles-in-one-toml.md).
@@ -25,7 +28,7 @@ At boot the firmware shall parse and validate the TOML. If the file is missing o
 The TOML shall contain named profiles, `[profiles.<name>]`, plus device-wide settings.[^session-2026-12-13]
 - **Per profile:**
   - microsteps, speed, acceleration, run current, hold current, `invert_direction`
-  - `max_step`, `max_increment`, `travel_per_rev_um`
+  - `max_step`, `travel_per_rev_um` (there is no `max_increment`; see [REQ-ALP-007](alpaca-interface.md)[^conformance-session])
   - backlash settings (`final_approach`, `backlash_steps`)
   - encoder tolerances
 - **Device-wide:**
@@ -33,8 +36,8 @@ The TOML shall contain named profiles, `[profiles.<name>]`, plus device-wide set
   - network
   - power
   - logging
-  - identity (name, device number, UniqueID)
-- **Shipped profiles:** `rasa8` and `edgehd8`. Their defaults are 4× microstepping, `max_step` 9600, `max_increment` 1600 and `travel_per_rev_um` 750; the travel value is an unverified placeholder to calibrate.
+  - identity (name, UniqueID); the device number is fixed at 0[^conformance-session]
+- **Shipped profiles:** `rasa8` and `edgehd8`. Their defaults are 4× microstepping, `max_step` 9600 and `travel_per_rev_um` 750; the travel value is an unverified placeholder to calibrate.
 
 ## REQ-CFG-004: Profile switching
 The active profile shall be switchable at runtime, while idle only, through the Alpaca action `SetProfile <name>` or `PUT /x/profile`. `GET /x/profile` lists the profiles and shows the active one. The choice is persisted and overrides the TOML's `active_profile` until the next config upload.[^session-2026-12-13]
@@ -43,3 +46,4 @@ The active profile shall be switchable at runtime, while idle only, through the 
 `PUT /x/config` for uploading a new TOML is deferred.[^session-2026-12-13]
 
 [^session-2026-12-13]: Setup elicitation session, 2026-12-13
+[^conformance-session]: Alpaca conformance decisions, 2026-12-23

@@ -10,9 +10,12 @@ sources:
   - id: rasa-repo
     resource: https://github.com/schmelly/rasa_focuser
     title: schmelly/rasa_focuser upstream repository
+  - id: ascom-report
+    resource: ../../wiki-sources/research/ascom-alpaca-spec.md
+    title: Research report on the official ASCOM Alpaca and IFocuserV4 sources (2026-12-23)
 generated:
   by: "human:david"
-  at: "2026-12-13T12:42:11Z"
+  at: "2026-12-23T18:28:24Z"
 status: draft
 ---
 
@@ -51,7 +54,7 @@ States NOT_CONNECTED, CONNECTED, MOVING with events CONNECT, MOVE, HALT. Halt mo
 
 * GET `connected` returned an inverted value.[^rasa-report]
 * ClientTransactionID ignored on GET; parameter names case-sensitive; PUT parameters only from the form body.[^rasa-report]
-* Only Move/Halt checked the connection state; no 0x401 for out-of-range Move (silent clamp); MaxIncrement not enforced; no 0x402.[^rasa-report]
+* Only Move/Halt checked the connection state; no 0x401 for out-of-range Move (silent clamp); MaxIncrement not enforced; no InvalidOperation error.[^rasa-report] The report calls that error 0x402; the correct number is 0x40B.[^ascom-report]
 * `apiversions` returned [1..7], `interfaceversion` returned 7; no action/command members; no Connect/Disconnect/DeviceState; setup page was a stub.[^rasa-report]
 * JSON document buffer of 64 bytes may silently drop fields.[^rasa-report]
 * Discovery compared payload without length check.[^rasa-report]
@@ -64,3 +67,4 @@ Separate connection from motion state and derive IsMoving from the motion contro
 
 [^rasa-report]: rasa_focuser analysis report, sections 1 to 5.
 [^rasa-repo]: https://github.com/schmelly/rasa_focuser
+[^ascom-report]: Research report on the official ASCOM Alpaca and IFocuserV4 sources (2026-12-23)

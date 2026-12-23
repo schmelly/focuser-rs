@@ -15,7 +15,7 @@
 
 ## Protocol, clients and software
 
-* [Verify Alpaca and IFocuserV4 details against the official ASCOM spec](verify-alpaca-ifocuserv4-spec.md) - Alpaca protocol and IFocuserV4 facts are written from memory in a research report and must be checked on ascom-standards.org.
-* [indi_alpaca_focuser behaviour and requirements](indi-alpaca-focuser-requirements.md) - What the INDI indi_alpaca_focuser client expects from an Alpaca server is not yet researched.
+* [Points the official ASCOM specification leaves open](verify-alpaca-ifocuserv4-spec.md) - The official ASCOM sources contradict each other or say nothing on some points, so the firmware needs a chosen behaviour for each.
+* [indi_alpaca_focuser behaviour on real hardware](indi-alpaca-focuser-requirements.md) - The indi_alpaca_focuser client has been analysed from source, but its behaviour against the firmware and in KStars/Ekos is untested.
 * [Alpaca discovery broadcast reception over the NCM link with embassy-net](alpaca-discovery-over-ncm.md) - Receiving Alpaca UDP discovery broadcasts on a point-to-point USB-NCM link with embassy-net is untested.
 * [no_std (alloc-only) TOML parser availability](no-std-toml-parser.md) - It is unknown whether a suitable TOML parser exists that works in no_std with only alloc, as needed for the runtime-writable configuration file.

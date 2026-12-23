@@ -4,11 +4,14 @@ title: "Focuser (core domain)"
 description: The core domain that owns the focuser's logical position, limits, connection and motion lifecycle, backlash planning and position reset.
 tags: [bounded-context, focuser, core-domain, typestate]
 status: draft
-generated: { by: "human:david", at: "2026-12-22T18:18:28Z" }
+generated: { by: "human:david", at: "2026-12-23T18:42:54Z" }
 sources:
   - id: session-2026-12-13
     resource: ../../wiki-sources/sessions/2026-12-13-setup-elicitation.md
     title: Setup elicitation session, 2026-12-13
+  - id: conformance-session
+    resource: ../../wiki-sources/sessions/2026-12-23-alpaca-conformance.md
+    title: Alpaca conformance decisions, 2026-12-23
 ---
 
 **Subdomain type:** Core. This page is a stub from project setup, to be elaborated in P2 (requirements and design).[^session-2026-12-13]
@@ -17,13 +20,14 @@ Focuser turns client intent (move to a position, halt, reset) into validated mot
 
 # Ubiquitous language
 - **Position**: logical step count in `0..=MaxStep` (newtype `Steps`).
-- **Target**: requested absolute position; **Increment**: `|target - position|`, bounded by `MaxIncrement`.
+- **Target**: requested absolute position.
+- **Soft limits**: `0` and `MaxStep`. A target beyond them is clamped, never rejected.[^conformance-session]
 - **Final approach**: `inward` | `outward`; **Backlash overshoot**: extra steps added for moves ending against the final approach.
 - **Reset**: set position to `floor(MaxStep/2)` without motion.
 - **Power low**: a transient condition while VBUS is under the threshold. Motion is blocked, and it clears automatically when power recovers. Nothing latches: encoder deviations are warnings too.
 
 # Responsibilities
-- Validate moves (range, MaxIncrement) and produce a **motion plan**: one segment, or overshoot plus return.
+- Clamp targets to the soft limits and produce a **motion plan**: one segment, or overshoot plus return.
 - Own the focuser lifecycle as **typestate**: `Focuser<Disconnected>` → `Focuser<Idle>` → `Focuser<Moving>` / `Focuser<Halting>`, plus a transient `PowerLow`. Only valid transitions compile; the runtime wrapper maps Alpaca calls onto them.
 - Expose `IsMoving` from the real motion state, not from the request state.
 - Apply the reset and profile-switch rules (idle only).
@@ -45,3 +49,4 @@ Focuser turns client intent (move to a position, halt, reset) into validated mot
 - How an interrupted move is surfaced to clients (see REQ-PWR-002).
 
 [^session-2026-12-13]: Setup elicitation session, 2026-12-13
+[^conformance-session]: Alpaca conformance decisions, 2026-12-23
